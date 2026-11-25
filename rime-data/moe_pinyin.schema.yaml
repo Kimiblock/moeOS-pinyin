@@ -191,6 +191,7 @@ punctuator:
 # 从 default 继承快捷键
 key_binder:
   bindings:
+    - { accept: "Shift+space", toggle: full_shape, when: always }
     # Option/Alt + ←/→ 切换光标至下/上一个拼音
     - { when: composing, accept: Alt+Left, send: Shift+Left }
     - { when: composing, accept: Alt+Right, send: Shift+Right }
