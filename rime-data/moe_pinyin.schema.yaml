@@ -90,7 +90,7 @@ is_in_user_dict: true
 # 主翻译器，拼音
 translator:
   enable_user_dict: true
-  contextual_suggestions: false
+  contextual_suggestions: true
   #enable_encoder: true
   enable_completion: true
   enable_correction: false
