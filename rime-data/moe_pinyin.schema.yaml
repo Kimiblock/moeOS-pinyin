@@ -30,9 +30,8 @@ switches:
   - name: full_shape
     states: [ 半角, 全角 ]
     reset: 0
-  - name: traditionalise
-    states: [ 简体, 繁體 ]
-    reset: 0
+  - options: [s2t, t2s]
+    states: [简 → 繁, 繁 → 简]
 
 grammar:
   language: others/wanxiang
@@ -73,11 +72,17 @@ engine:
     - lua_filter@long_word_filter
     - lua_filter@is_in_user_dict
     - simplifier@traditionalize
+    - simplifier@simplify
+
+simplify:
+  option_name: t2s
+  opencc_config: t2s.json
+  tips: char
 
 traditionalize:
-  option_name: traditionalise
+  option_name: s2t
   opencc_config: s2t.json
-  tips: none # 转换提示: all 都显示 | char 仅单字显示 | none 不显示
+  tips: none
 
 is_in_user_dict: true
 
@@ -186,7 +191,7 @@ punctuator:
 key_binder:
   bindings:
     - { accept: "Shift+space", toggle: full_shape, when: always }
-    - { accept: "Shift_R", toggle: traditionalise, when: always }
+    - { accept: "Shift_R", toggle: "@1", when: always }
 
     # 翻页 - =
     - { when: has_menu, accept: minus, send: Page_Up }
