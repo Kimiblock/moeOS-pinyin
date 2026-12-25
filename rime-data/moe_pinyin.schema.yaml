@@ -31,7 +31,7 @@ switches:
     states: [ 半角, 全角 ]
     reset: 0
   - options: [s2t, t2s]
-    states: [简 → 繁, 繁 → 简]
+    states: [繁體, 简体]
 
 grammar:
   language: others/wanxiang
