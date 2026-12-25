@@ -30,13 +30,9 @@ switches:
   - name: full_shape
     states: [ 半角, 全角 ]
     reset: 0
-  - name: simplification
-    states: [ Trad, Simp ]
-    reset: 1
-
-simplifier:
-  option_name: simplification
-
+  - name: traditionalise
+    states: [ 简体, 繁體 ]
+    reset: 0
 
 grammar:
   language: others/wanxiang
@@ -73,19 +69,17 @@ engine:
     - punct_translator
     - script_translator
   filters:
-    #- lua_filter@limit_mulchar
     - uniquifier
     - lua_filter@long_word_filter
     - lua_filter@is_in_user_dict
-    #- simplifier
-    #- lua_filter@corrector
-    - lua_translator@force_gc
+    - simplifier@traditionalize
+
+traditionalize:
+  option_name: traditionalise
+  opencc_config: s2t.json
+  tips: none # 转换提示: all 都显示 | char 仅单字显示 | none 不显示
 
 is_in_user_dict: true
-
-#emoji:
-#  opencc_config: moe-emoji.json
-#  option_name: emoji
 
 # 主翻译器，拼音
 translator:
