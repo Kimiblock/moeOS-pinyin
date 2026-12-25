@@ -186,7 +186,7 @@ punctuator:
 key_binder:
   bindings:
     - { accept: "Shift+space", toggle: full_shape, when: always }
-    - { accept: "Control+Shift", toggle: traditionalise, when: always }
+    - { accept: "Shift_R", toggle: traditionalise, when: always }
 
     # 翻页 - =
     - { when: has_menu, accept: minus, send: Page_Up }
